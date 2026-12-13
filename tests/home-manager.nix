@@ -282,6 +282,20 @@ lib.debug.runTests {
     ];
   };
 
+  testImportFromAnotherStorePathIsDeduplicated = {
+    expr = linksOf [
+      (builtins.path {
+        path = homeManagerModule;
+        name = "nix-link-copy.nix";
+      })
+      {
+        nixLink.roots.dotfiles.live = live;
+        nixLink.links."~/t/app" = "app";
+      }
+    ];
+    expected."t/app".live = "${live}/app";
+  };
+
   testDisabledLinksNothing = {
     expr = linksOf [
       {

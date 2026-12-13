@@ -58,6 +58,8 @@ A plain link is one symlink to `path`, so files added under a linked directory a
 }
 ```
 
+The module carries the key `nix-link`, so the module system loads it once even when it is imported from several copies of this flake, such as the inputs of two different flakes: the first copy wins and the others are ignored even at another revision, so keep one nix-link revision with `follows`. For the same reason a path in `disabledModules` does not match it; disable it with `disabledModules = [ { key = "nix-link"; } ]`.
+
 ```nix
 {
   nixLink = {
