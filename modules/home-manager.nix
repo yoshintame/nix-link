@@ -147,6 +147,8 @@ let
   };
 in
 {
+  key = "nix-link";
+
   options.nixLink = {
     enable = lib.mkEnableOption "native live-symlink linking (dotbot-free)";
     defaultRoot = lib.mkOption {
